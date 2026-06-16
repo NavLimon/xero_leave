@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Xero CSV Invoice Upload</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <div class="topbar">
+          <div>
+            <h1>Xero CSV Invoice Upload</h1>
+            <p>Upload the sales invoice CSV, preview the grouped invoices, then create Xero draft invoices.</p>
+          </div>
+          <div class="status" id="connectionStatus">Checking connection...</div>
+        </div>
+
+        <form class="upload-panel" id="uploadForm">
+          <label class="file-drop" for="csvFile">
+            <span class="file-title">Choose CSV file</span>
+            <span class="file-meta" id="fileMeta">No file selected</span>
+            <input id="csvFile" name="csv" type="file" accept=".csv,text/csv">
+          </label>
+
+          <div class="actions">
+            <button type="button" id="previewButton">Preview</button>
+            <button type="button" id="sendButton" disabled>Create Drafts In Xero</button>
+          </div>
+        </form>
+
+        <div class="message" id="message" hidden></div>
+
+        <section class="summary" id="summary" hidden>
+          <div>
+            <span class="metric-label">Rows</span>
+            <strong id="rowCount">0</strong>
+          </div>
+          <div>
+            <span class="metric-label">Invoices</span>
+            <strong id="invoiceCount">0</strong>
+          </div>
+          <div>
+            <span class="metric-label">Line items</span>
+            <strong id="lineItemCount">0</strong>
+          </div>
+        </section>
+
+        <section class="table-section" id="previewSection" hidden>
+          <div class="section-head">
+            <h2>Preview</h2>
+            <span>First 10 invoices</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Invoice</th>
+                  <th>Contact</th>
+                  <th>Date</th>
+                  <th>Due</th>
+                  <th>Lines</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="previewRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="table-section" id="resultSection" hidden>
+          <div class="section-head">
+            <h2>Upload Result</h2>
+            <span id="resultMeta"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Batch</th>
+                  <th>Invoice</th>
+                  <th>Contact</th>
+                  <th>Status</th>
+                  <th>Message</th>
+                </tr>
+              </thead>
+              <tbody id="resultRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

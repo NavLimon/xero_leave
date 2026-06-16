@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Xero Staff Leave Console</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <div class="topbar">
+          <div>
+            <h1>Xero Staff Leave Console</h1>
+            <p>Create staff, switch between test users, request leave, approve it as a manager, and sync approved leave to Xero Payroll AU.</p>
+          </div>
+          <div class="top-actions">
+            <div class="status" id="connectionStatus">Checking connection...</div>
+            <label class="field compact">
+              <span>Active user</span>
+              <select id="userSelect"></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="message" id="message" hidden></div>
+
+        <section class="panel-grid">
+          <form class="panel" id="staffForm">
+            <div class="section-head plain">
+              <h2>Create Staff</h2>
+              <span>Also attempts Xero employee creation</span>
+            </div>
+            <div class="form-grid">
+              <label class="field">
+                <span>First name</span>
+                <input name="firstName" required>
+              </label>
+              <label class="field">
+                <span>Last name</span>
+                <input name="lastName" required>
+              </label>
+              <label class="field">
+                <span>Email</span>
+                <input name="email" type="email" required>
+              </label>
+              <label class="field">
+                <span>Mobile</span>
+                <input name="mobile" type="tel" required>
+              </label>
+              <label class="field">
+                <span>Role</span>
+                <select name="role">
+                  <option value="staff">Staff</option>
+                  <option value="manager">Manager</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Employment basis</span>
+                <select name="employmentBasis">
+                  <option value="CASUAL" selected>Casual</option>
+                  <option value="FULLTIME">Full time</option>
+                  <option value="PARTTIME">Part time</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Date of birth</span>
+                <input name="dateOfBirth" type="date" required>
+              </label>
+              <label class="field">
+                <span>Gender</span>
+                <select name="gender" required>
+                  <option value="N">Not stated</option>
+                  <option value="F">Female</option>
+                  <option value="M">Male</option>
+                  <option value="I">Indeterminate/intersex</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Start date</span>
+                <input name="startDate" type="date" required>
+              </label>
+              <label class="field">
+                <span>Pay frequency</span>
+                <select name="payFrequency" id="payFrequencySelect" required>
+                  <option value="WEEKLY" selected>Weekly</option>
+                  <option value="FORTNIGHTLY">Fortnightly</option>
+                  <option value="FOURWEEKLY">Four weekly</option>
+                  <option value="MONTHLY">Monthly</option>
+                  <option value="TWICEMONTHLY">Twice monthly</option>
+                  <option value="QUARTERLY">Quarterly</option>
+                </select>
+              </label>
+              <label class="field full">
+                <span>Xero payroll calendar</span>
+                <select name="payrollCalendarID" id="payrollCalendarSelect">
+                  <option value="">Auto-match from pay frequency</option>
+                </select>
+              </label>
+              <label class="field full">
+                <span>Ordinary earnings rate</span>
+                <select name="ordinaryEarningsRateID" id="ordinaryEarningsRateSelect">
+                  <option value="">Auto-match from Xero pay items</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Employee group</span>
+                <input name="employeeGroupName" id="employeeGroupInput" list="employeeGroupOptions" required>
+                <datalist id="employeeGroupOptions"></datalist>
+              </label>
+              <label class="field">
+                <span>Holiday group</span>
+                <input name="holidayGroup" value="Victoria" required>
+              </label>
+              <label class="field">
+                <span>TFN number</span>
+                <input name="taxFileNumber" inputmode="numeric" required>
+              </label>
+              <label class="field full">
+                <span>Job title</span>
+                <input name="jobTitle">
+              </label>
+              <label class="field full">
+                <span>Emergency contact name</span>
+                <input name="emergencyContactName">
+              </label>
+              <label class="field">
+                <span>Emergency relationship</span>
+                <input name="emergencyContactRelationship">
+              </label>
+              <label class="field">
+                <span>Emergency phone</span>
+                <input name="emergencyContactPhone" type="tel">
+              </label>
+              <label class="field full">
+                <span>Home address line 1</span>
+                <input name="addressLine1" required>
+              </label>
+              <label class="field full">
+                <span>Home address line 2</span>
+                <input name="addressLine2">
+              </label>
+              <label class="field">
+                <span>Suburb</span>
+                <input name="city" required>
+              </label>
+              <label class="field">
+                <span>State</span>
+                <select name="region" required>
+                  <option value="ACT">ACT</option>
+                  <option value="NSW" selected>NSW</option>
+                  <option value="NT">NT</option>
+                  <option value="QLD">QLD</option>
+                  <option value="SA">SA</option>
+                  <option value="TAS">TAS</option>
+                  <option value="VIC">VIC</option>
+                  <option value="WA">WA</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Postcode</span>
+                <input name="postalCode" required>
+              </label>
+              <label class="field">
+                <span>Country</span>
+                <input name="country" value="AUSTRALIA" required>
+              </label>
+              <label class="field full">
+                <span>Bank account name</span>
+                <input name="bankAccountName" required>
+              </label>
+              <label class="field">
+                <span>BSB</span>
+                <input name="bankBsb" inputmode="numeric" required>
+              </label>
+              <label class="field">
+                <span>Account number</span>
+                <input name="bankAccountNumber" inputmode="numeric" required>
+              </label>
+              <label class="field full">
+                <span>Bank statement text</span>
+                <input name="bankStatementText">
+              </label>
+            </div>
+            <button type="submit">Create Staff</button>
+          </form>
+
+          <section class="panel" id="xeroConnectPanel">
+            <div class="section-head plain">
+              <h2>Connect Existing Xero Worker</h2>
+              <span>Search active Xero Payroll AU employees</span>
+            </div>
+            <div class="form-grid">
+              <label class="field full">
+                <span>Search Xero</span>
+                <input id="xeroEmployeeSearch" placeholder="Name, email, job title, or employee ID">
+              </label>
+              <label class="field">
+                <span>Local role</span>
+                <select id="xeroEmployeeRole">
+                  <option value="staff">Staff</option>
+                  <option value="manager">Manager</option>
+                </select>
+              </label>
+            </div>
+            <button type="button" id="xeroEmployeeSearchButton">Find In Xero</button>
+            <div class="table-wrap compact-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Job</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="xeroEmployeeRows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <form class="panel" id="leaveForm">
+            <div class="section-head plain">
+              <h2>Request Leave</h2>
+              <span>Pending until manager approval</span>
+            </div>
+            <div class="form-grid">
+              <label class="field full">
+                <span>Staff member</span>
+                <select name="staffId" id="staffSelect" required></select>
+              </label>
+              <label class="field">
+                <span>Leave type</span>
+                <select name="type">
+                  <option value="annual">Annual leave</option>
+                  <option value="sick">Sick leave</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Start date</span>
+                <input name="startDate" type="date" required>
+              </label>
+              <label class="field">
+                <span>End date</span>
+                <input name="endDate" type="date" required>
+              </label>
+              <label class="field">
+                <span>Hours</span>
+                <input name="hours" type="number" min="0.01" step="0.01" placeholder="e.g. 7.6">
+              </label>
+              <label class="field full">
+                <span>Reason</span>
+                <textarea name="reason" rows="4"></textarea>
+              </label>
+            </div>
+            <div class="actions">
+              <button type="submit" id="leaveSubmit">Request Leave</button>
+              <button type="button" class="secondary" id="leaveCancel" hidden>Cancel Edit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="table-section">
+          <div class="section-head">
+            <h2>Staff Profiles</h2>
+            <span>Xero connection status per staff member</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Role</th>
+                  <th>Basis</th>
+                  <th>Pay calendar</th>
+                  <th>Email</th>
+                  <th>Xero</th>
+                  <th>Xero employee ID</th>
+                  <th>Sync message</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="staffRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="table-section">
+          <div class="section-head">
+            <h2>Leave Requests</h2>
+            <span>Managers see all requests; staff see their own</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Staff</th>
+                  <th>Type</th>
+                  <th>Dates</th>
+                  <th>Hours</th>
+                  <th>Status</th>
+                  <th>Xero sync</th>
+                  <th>Message</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leaveRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="tool-band">
+          <div>
+            <h2>Xero Leave Type Lookup</h2>
+            <p>The app now resolves annual and sick leave types automatically. This lookup is just for checking what Xero returned.</p>
+          </div>
+          <button type="button" id="leaveTypesButton">Load Leave Types</button>
+          <pre id="leaveTypesOutput"></pre>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,286 @@
+{
+  "users": [
+    {
+      "id": "manager",
+      "name": "Test Manager",
+      "role": "manager",
+      "staffId": null
+    },
+    {
+      "id": "user_4a34979c-4a13-46e8-9e93-ea77efc4af92",
+      "name": "john citizen",
+      "role": "staff",
+      "staffId": "staff_a3b9e101-4f45-449e-987f-46e0d4f7eda1"
+    },
+    {
+      "id": "user_6ac5ae03-8d2d-4055-bc50-08f812a3c6f2",
+      "name": "Adam Gorfine",
+      "role": "staff",
+      "staffId": "staff_7752a05d-043f-40cd-910f-cd23b84b6006"
+    },
+    {
+      "id": "user_767ffe1f-8218-4d51-9783-4a146b0d7fff",
+      "name": "Amanda Lee",
+      "role": "staff",
+      "staffId": "staff_fb502708-b98e-4f65-87ff-90c66be430e2"
+    },
+    {
+      "id": "user_0e01987b-ec42-4374-bc04-66d54c28a98e",
+      "name": "Anita Niazi",
+      "role": "staff",
+      "staffId": "staff_6547234e-9fde-4058-9345-44974d951ffb"
+    },
+    {
+      "id": "user_bbf33b35-7ee3-4a5e-b595-3155c9f93542",
+      "name": "Jack Egan",
+      "role": "staff",
+      "staffId": "staff_2b0641c2-6713-4e7d-8d56-82c99161c5a8"
+    }
+  ],
+  "staff": [
+    {
+      "id": "staff_a3b9e101-4f45-449e-987f-46e0d4f7eda1",
+      "firstName": "john",
+      "lastName": "citizen",
+      "email": "jo@mail.com",
+      "dateOfBirth": "2000-01-01",
+      "startDate": "2026-06-01",
+      "homeAddress": {
+        "addressLine1": "25 Gwen",
+        "addressLine2": "",
+        "city": "Cranbourne",
+        "region": "VIC",
+        "postalCode": "3199",
+        "country": "AUSTRALIA"
+      },
+      "jobTitle": "Support Worker",
+      "employmentBasis": "CASUAL",
+      "payrollCalendarID": "470f51d3-af35-4b70-9e8f-27f626843b00",
+      "payrollCalendarName": "Weekly Support Worker",
+      "role": "staff",
+      "xeroEmployeeId": "620374fd-52d1-4f0f-a3bb-a754b35b60d8",
+      "xeroConnected": true,
+      "xeroSyncStatus": "synced",
+      "xeroSyncMessage": "Created in Xero Payroll AU.",
+      "createdAt": "2026-06-12T06:54:52.377Z",
+      "updatedAt": "2026-06-12T06:54:52.377Z"
+    },
+    {
+      "id": "staff_7752a05d-043f-40cd-910f-cd23b84b6006",
+      "firstName": "Adam",
+      "lastName": "Gorfine",
+      "email": "adamgorfine@hotmail.com",
+      "dateOfBirth": "1980-12-24",
+      "startDate": "2026-04-01",
+      "homeAddress": null,
+      "jobTitle": "",
+      "employmentBasis": "CASUAL",
+      "payrollCalendarID": "470f51d3-af35-4b70-9e8f-27f626843b00",
+      "payrollCalendarName": "Weekly Support Worker",
+      "role": "staff",
+      "xeroEmployeeId": "226732dc-47e8-48d3-97c6-21dab0a46154",
+      "xeroConnected": true,
+      "xeroSyncStatus": "synced",
+      "xeroSyncMessage": "Linked from existing Xero Payroll AU employee.",
+      "createdAt": "2026-06-12T07:08:48.614Z",
+      "updatedAt": "2026-06-12T07:08:48.614Z"
+    },
+    {
+      "id": "staff_fb502708-b98e-4f65-87ff-90c66be430e2",
+      "firstName": "Amanda",
+      "lastName": "Lee",
+      "email": "amandalee1995@hotmail.com",
+      "dateOfBirth": "1995-10-03",
+      "startDate": "2022-10-03",
+      "homeAddress": null,
+      "jobTitle": "",
+      "employmentBasis": "CASUAL",
+      "payrollCalendarID": "470f51d3-af35-4b70-9e8f-27f626843b00",
+      "payrollCalendarName": "existing Xero payroll calendar",
+      "role": "staff",
+      "xeroEmployeeId": "a739631e-fe19-4969-b230-b3a78964e0f1",
+      "xeroConnected": true,
+      "xeroSyncStatus": "synced",
+      "xeroSyncMessage": "Linked from existing Xero Payroll AU employee.",
+      "createdAt": "2026-06-12T07:53:59.755Z",
+      "updatedAt": "2026-06-12T07:53:59.755Z"
+    },
+    {
+      "id": "staff_6547234e-9fde-4058-9345-44974d951ffb",
+      "firstName": "Anita",
+      "lastName": "Niazi",
+      "email": "anita.niazi@outlook.com",
+      "dateOfBirth": "1989-09-28",
+      "startDate": "2022-03-18",
+      "homeAddress": null,
+      "jobTitle": "",
+      "employmentBasis": "CASUAL",
+      "payrollCalendarID": "470f51d3-af35-4b70-9e8f-27f626843b00",
+      "payrollCalendarName": "Weekly Support Worker",
+      "role": "staff",
+      "xeroEmployeeId": "9f9faff9-431b-493c-9c18-29b3be22ea3f",
+      "xeroConnected": true,
+      "xeroSyncStatus": "synced",
+      "xeroSyncMessage": "Linked from existing Xero Payroll AU employee.",
+      "createdAt": "2026-06-14T01:32:40.906Z",
+      "updatedAt": "2026-06-14T01:32:40.906Z"
+    },
+    {
+      "id": "staff_2b0641c2-6713-4e7d-8d56-82c99161c5a8",
+      "firstName": "Jack",
+      "lastName": "Egan",
+      "email": "jackegan689@gmail.com",
+      "dateOfBirth": "2002-07-01",
+      "startDate": "2024-12-05",
+      "homeAddress": null,
+      "jobTitle": "",
+      "mobile": "",
+      "gender": "N",
+      "employmentBasis": "CASUAL",
+      "payrollCalendarID": "470f51d3-af35-4b70-9e8f-27f626843b00",
+      "payrollCalendarName": "Weekly Support Worker",
+      "payFrequency": "",
+      "employeeGroupName": "Direct Supports",
+      "holidayGroup": "Victoria",
+      "ordinaryEarningsRateID": "b3478193-21a8-453f-96d3-e1b0d4bf28dc",
+      "ordinaryEarningsRateName": "",
+      "taxFileNumber": "",
+      "emergencyContact": null,
+      "bankAccount": null,
+      "role": "staff",
+      "xeroEmployeeId": "0e92d712-f025-450e-b8c6-e29732ae316e",
+      "xeroConnected": true,
+      "xeroSyncStatus": "synced",
+      "xeroSyncMessage": "Linked from existing Xero Payroll AU employee.",
+      "createdAt": "2026-06-14T03:19:07.845Z",
+      "updatedAt": "2026-06-14T03:19:07.845Z"
+    }
+  ],
+  "leaveRequests": [
+    {
+      "id": "leave_45d47be3-a8ce-4df6-8ee9-3a9a5513ea93",
+      "staffId": "staff_a3b9e101-4f45-449e-987f-46e0d4f7eda1",
+      "type": "annual",
+      "startDate": "2026-06-17",
+      "endDate": "2026-06-18",
+      "hours": 7.6,
+      "reason": "",
+      "status": "approved",
+      "xeroLeaveTypeId": "18dee114-ca43-462d-bdad-93dec3d318bb",
+      "xeroLeaveApplicationId": "d8ee2ba9-ccbb-4d94-9f87-6cb3798e1b16",
+      "xeroSyncStatus": "synced",
+      "xeroSyncMessage": "Synced to Xero using Annual Leave. Payroll: Weekly Support Worker, CASUAL.",
+      "approvedBy": "manager",
+      "approvedAt": "2026-06-14T01:19:49.853Z",
+      "createdAt": "2026-06-14T01:19:47.190Z",
+      "updatedAt": "2026-06-14T01:21:12.744Z",
+      "leavePeriods": [
+        {
+          "numberOfUnits": 7.6,
+          "payPeriodStartDate": "2026-06-15",
+          "payPeriodEndDate": "2026-06-21"
+        }
+      ]
+    },
+    {
+      "id": "leave_8c9426af-5c4d-4904-9d4b-55fcf9a19c36",
+      "staffId": "staff_6547234e-9fde-4058-9345-44974d951ffb",
+      "type": "annual",
+      "startDate": "2026-06-22",
+      "endDate": "2026-06-23",
+      "hours": 7.6,
+      "reason": "",
+      "status": "approved",
+      "xeroLeaveTypeId": "18dee114-ca43-462d-bdad-93dec3d318bb",
+      "xeroLeaveApplicationId": "1f353c6f-2170-4c22-b5c7-2f9cdb0899c7",
+      "xeroSyncStatus": "synced",
+      "xeroSyncMessage": "Approved and synced to Xero using Annual Leave. Payroll: Weekly Support Worker, CASUAL.",
+      "approvedBy": "manager",
+      "approvedAt": "2026-06-14T01:33:01.351Z",
+      "createdAt": "2026-06-14T01:32:58.410Z",
+      "updatedAt": "2026-06-14T01:33:01.352Z",
+      "leavePeriods": [
+        {
+          "numberOfUnits": 7.6,
+          "payPeriodStartDate": "2026-06-22",
+          "payPeriodEndDate": "2026-06-28"
+        }
+      ]
+    },
+    {
+      "id": "leave_06742268-cb77-46b0-a955-4fd66fab8f5f",
+      "staffId": "staff_6547234e-9fde-4058-9345-44974d951ffb",
+      "type": "sick",
+      "startDate": "2026-06-23",
+      "endDate": "2026-06-24",
+      "hours": 5,
+      "reason": "",
+      "status": "approved",
+      "xeroLeaveTypeId": "b6672d09-8ae1-4a3a-be2a-857467655304",
+      "xeroLeaveApplicationId": "af353351-f21d-4344-ba23-bc022cfeb7dd",
+      "xeroSyncStatus": "synced",
+      "xeroSyncMessage": "Updated in Xero using Personal (Sick/Carer’s) Leave. Payroll: Weekly Support Worker, CASUAL.",
+      "approvedBy": "manager",
+      "approvedAt": "2026-06-14T01:37:50.622Z",
+      "createdAt": "2026-06-14T01:37:46.398Z",
+      "updatedAt": "2026-06-14T01:41:26.478Z",
+      "leavePeriods": [
+        {
+          "numberOfUnits": 5,
+          "payPeriodStartDate": "2026-06-22",
+          "payPeriodEndDate": "2026-06-28"
+        }
+      ]
+    },
+    {
+      "id": "leave_e92e1521-ffd4-4c8f-98be-f2e9492d0adf",
+      "staffId": "staff_2b0641c2-6713-4e7d-8d56-82c99161c5a8",
+      "type": "annual",
+      "startDate": "2026-06-22",
+      "endDate": "2026-06-24",
+      "hours": 17,
+      "reason": "",
+      "status": "approved",
+      "xeroLeaveTypeId": "18dee114-ca43-462d-bdad-93dec3d318bb",
+      "xeroLeaveApplicationId": "ec740806-0d9e-48a8-82b0-4cb90b1499ec",
+      "xeroSyncStatus": "synced",
+      "xeroSyncMessage": "Updated in Xero using Annual Leave. Payroll: Weekly Support Worker, CASUAL.",
+      "approvedBy": "manager",
+      "approvedAt": "2026-06-14T03:21:11.027Z",
+      "createdAt": "2026-06-14T03:21:05.297Z",
+      "updatedAt": "2026-06-14T03:23:49.446Z",
+      "leavePeriods": [
+        {
+          "numberOfUnits": 17,
+          "payPeriodStartDate": "2026-06-22",
+          "payPeriodEndDate": "2026-06-28"
+        }
+      ]
+    },
+    {
+      "id": "leave_7f9dea47-8e7b-43ef-98cd-33bfa8fca8c9",
+      "staffId": "staff_a3b9e101-4f45-449e-987f-46e0d4f7eda1",
+      "type": "annual",
+      "startDate": "2026-07-10",
+      "endDate": "2026-07-11",
+      "hours": 5.2,
+      "reason": "",
+      "status": "approved",
+      "xeroLeaveTypeId": "18dee114-ca43-462d-bdad-93dec3d318bb",
+      "xeroLeaveApplicationId": "64d8f2fe-c5a2-4885-b6ba-8cff9bfaf9d0",
+      "xeroSyncStatus": "synced",
+      "xeroSyncMessage": "Updated in Xero using Annual Leave. Payroll: Weekly Support Worker, CASUAL.",
+      "approvedBy": "manager",
+      "approvedAt": "2026-06-14T04:54:25.125Z",
+      "createdAt": "2026-06-14T04:54:18.030Z",
+      "updatedAt": "2026-06-14T04:55:26.646Z",
+      "leavePeriods": [
+        {
+          "numberOfUnits": 5.2,
+          "payPeriodStartDate": "2026-07-06",
+          "payPeriodEndDate": "2026-07-12"
+        }
+      ]
+    }
+  ]
+}
